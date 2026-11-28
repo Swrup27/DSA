@@ -2,28 +2,29 @@ class Solution {
 public:
     bool checkInclusion(string s1, string s2) {
 
-        int n1 = s1.size();
-        int n2 = s2.size();
-
-        if (n2 < n1) return false;
-
-        vector<int> c1(26, 0);
-        vector<int> c2(26, 0);
-
-        for (int i = 0; i < n1; i++) {
-            c1[s1[i] - 'a']++;
-            c2[s2[i] - 'a']++;
+        if (s1.length() > s2.length()) {
+            return false;
         }
 
-        if (c1 == c2) return true;
+        vector<int> freq1(26, 0);
+        vector<int> freq2(26, 0);
 
-        for (int i = n1; i < n2; i++) {
+        for (int i = 0; i < s1.length(); i++) {
+            freq1[s1[i] - 'a']++;
+            freq2[s2[i] - 'a']++;
+        }
+        if (freq1 == freq2) {
+            return true;
+        }
 
-            c2[s2[i] - 'a']++;
+        for (int i = s1.length(); i < s2.length(); i++) {
 
-            c2[s2[i - n1] - 'a']--;
+            freq2[s2[i] - 'a']++;
+            freq2[s2[i - s1.length()] - 'a']--;
 
-            if (c1 == c2) return true;
+            if (freq1 == freq2) {
+                return true;
+            }
         }
 
         return false;
